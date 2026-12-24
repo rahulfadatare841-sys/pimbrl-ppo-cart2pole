@@ -45,6 +45,7 @@ R velocity: ensures both pendulums have suffeciently small velocities for reward
 R center: The tolerance function is Gaussian-shaped and decreases as the cart moves away from the centre.  
 all the R lie in 0 to 1  
 reward r lie in 0 to 1  
+max reward per episode: 1000
 
 ## episode termination:
 1- cart moves beyond +-2m from center  
