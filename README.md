@@ -39,6 +39,61 @@ a = [-1, 1] , continous action space
 F = 10a
 
 ## Reward function:
-reward r = (R upright) * (R velocity) * (R center)
-R upright = 
+reward r = (R upright) * (R velocity) * (R center)  
+R upright: evaluates orientation of both pendulums (line 137 in env.py)  
+R velocity: ensures both pendulums have suffeciently small velocities for reward   
+R center: The tolerance function is Gaussian-shaped and decreases as the cart moves away from the centre.  
+all the R lie in 0 to 1  
+reward r lie in 0 to 1  
+
+## episode termination:
+1- cart moves beyond +-2m from center  
+2- 1000 steps completed  
+
+1000 x 0.01 = 10 seconds
+
+## Initial state:
+cart at rest, pendulums are hanging down  
+small noise of student t distribution with 3 dof in initial state  
+
+
+# Training 
+## info 
+for each episode env is reset  
+1000 is maximum number of steps in one episode  
+rollout = [] : a empty list used to store (state, action, reward, next_state, terminated, del_t, i_next_state, raw_action, done) tuple  
+where done = terminated or truncated (represents the boundary or last step of a environment)  
+raw_action is the action sampled from policy network  
+tanh squashing to raw_action gives action which lies in range -1 to 1  
+i_next_state is currently not used in this code and represents a dummy zero. This will be used when we use LNN as model to predict imaginary_next_state  
+action repeat = 4 (one single action is used for 4 steps, next_state is actually not next state its the state after one same action is performed for 4 steps)  
+policy network outputs gaussian distribution (mean and sd)  
+TD(0) error is used  
+GAE(lambda) advantage  
+soft update on critic offline network  
+trained on 10,000 episodes  
+
+## Workflow
+starting with random weights. 
+tuples (state, action, reward, next_state, terminated, del_t, i_next_state, raw_action, done) are stored in rollout[] until episode is finished with 4096+ transitions
+next weight updates of actor and critic network is done as follows:  
+V(St) and V(St+1) is predicted using online and offline critic networks for all the transitions in rollout[]  
+TD error (deltas) is calculated for all the transitions in rollout 
+δ_t = r_t + γ(1 - done) V_target(s_{t+1}) - V_online(s_t)  
+GAE(lamda) advantage is calculated for all the transitions  
+then advantage is normalised  
+log probablities of all the actions in rollout using current weights of policy network is calculated and stored as old log probability  
+critic target = Rt + V(St) is calculated for each transition
+## weight updates of actor and critic:
+ten epochs are run  
+each loop shuffles rollouts indexes  
+4096+ transitions are divided in minibatches of 256  
+weight update is done for each minibatch and each epoch
+The actor weights are updated using the PPO clipped surrogate objective  
+clipping restricts excessively large policy updates to maintain training stability  
+An entropy term encourages exploration  
+critic loss is calculated for minibatch using critic targets
+and then backpropogation
+both actor and critic network are updated with adam optimizer
+
 
