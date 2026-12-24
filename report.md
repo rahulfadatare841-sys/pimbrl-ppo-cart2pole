@@ -21,7 +21,7 @@
 
 [Episode 9000](cart2pole-episode-14.mp4)
 
-
+## LNN reached to acceptable loss during training of LNN and is ready to be used as model
 
 ## the cart2pole is not completely solved, LNN is not used as model yet
 
