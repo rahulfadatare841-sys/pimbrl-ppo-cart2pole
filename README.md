@@ -11,6 +11,7 @@ My code or algorithm did not solve cart2pole.
 README.md has necessary information about each file  
 env.py is .py file that creates cart2pole gym environment   
 ppo.py is .py file that trains on env using ppo algorithm  
+report.md has final results
 
 # About Environment
 ## environment discription:
