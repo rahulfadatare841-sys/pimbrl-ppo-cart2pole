@@ -3,7 +3,8 @@ Two-pole cartpole swing-up in a custom Gymnasium environment, trained with PPO. 
 
 # Note
 LNN is present in code and can be trained too, LNN network's loss has reached acceptable value.  
-but LNN is not currently used as model. the training is completely done only using environment.  
+but LNN is not currently used as model. the training is completely done only using environment. 
+LNN reached an acceptable loss when trained.  
 My code or algorithm did not solve cart2pole.  
 
 # About files
