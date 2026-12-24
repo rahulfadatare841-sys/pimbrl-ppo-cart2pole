@@ -21,7 +21,6 @@
 
 [Episode 9000](cart2pole-episode-14.mp4)
 
-[Episode 10000](cart2pole-episode-16.mp4)
 
 
 ## the cart2pole is not completely solved, LNN is not used as model yet
